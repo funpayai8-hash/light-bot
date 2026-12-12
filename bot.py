@@ -1,7 +1,7 @@
 import os
 import re
 import json
-import requests
+from curl_cffi import requests
 
 TOKEN = os.environ["BOT_TOKEN"]
 CHAT_ID = os.environ["CHAT_ID"]
@@ -11,8 +11,6 @@ API = BASE + "/api/search.php"
 STATE_FILE = "last.json"
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                  "(KHTML, like Gecko) Chrome/124.0 Safari/537.36",
     "Accept-Language": "uk-UA,uk;q=0.9",
 }
 
@@ -105,7 +103,7 @@ def build_text(data):
 
 
 def main():
-    session = requests.Session()
+    session = requests.Session(impersonate="chrome124")
     csrf = get_csrf(session)
     payload = dict(ADDRESS, csrf=csrf)
     r = session.post(
